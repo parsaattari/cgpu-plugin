@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "cgpu-mcp": {
+      "type": "http",
+      "url": "https://cgpu-production.up.railway.app/mcp"
+    }
+  }
+}

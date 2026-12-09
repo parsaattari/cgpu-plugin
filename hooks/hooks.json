@@ -1,0 +1,16 @@
+{
+  "description": "Prevent direct reads of local cgpu key material",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Read|Bash|Grep|Glob",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/protect_cgpu_keys.py"
+          }
+        ]
+      }
+    ]
+  }
+}
