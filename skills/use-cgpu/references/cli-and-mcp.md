@@ -21,14 +21,19 @@
 | `cgpu verify` | `<job_id> --json` | Verifies KBS audit receipt against local digests and GPU CC mode |
 | `cgpu checkpoint pull` | `<job_id> -o <path> --json` | Verifies SHA-256 anti-rollback manifest and decrypts weights |
 | `cgpu down` | `[job_id] [--all] --json` | Terminates instances, wipes memory, confirms `$0.00/hr` |
-| `cgpu capacity request` | `--json` | Requests B200 or B300 cluster capacity |
+| `cgpu capacity request` | `--email <email> --name <name> --company <co> --gpus <shape> --duration <len> --orchestrator <orch> --kms <kms> --json` | Requests B200 or B300 cluster capacity |
+| `cgpu capacity list` | `--json` | Lists submitted capacity requests for authenticated user |
+| `cgpu doctor` | `--offline --json` | Verifies Python, `0600` key permissions, and scheduler/KBS health |
 | `cgpu mcp` | `--json` | Runs local stdio MCP server |
 
 ## Exit codes
 
 - `0`: Success
-- `1`: General validation, HTTP, or attestation error
-- `4`: `CLUSTER_QUOTA_REQUIRED` (run `cgpu run ... --dry-run --json` locally and submit `cgpu capacity request --json`)
+- `2`: Usage, validation, not found, or conflict error
+- `3`: `AUTH_REQUIRED` (run `cgpu login --device`)
+- `4`: `CLUSTER_QUOTA_REQUIRED` (run `cgpu run ... --dry-run --json` locally and submit `cgpu capacity request --email ... --json`)
+- `5`: Attestation or cryptographic integrity failure
+- `6`: Service error or `NETWORK_UNREACHABLE` (run `cgpu doctor --json`)
 
 ## Hosted MCP vs local CLI
 
