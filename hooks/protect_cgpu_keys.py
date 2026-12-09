@@ -80,25 +80,35 @@ def _is_protected_reference(text: str, cgpu_home: Path) -> bool:
     return False
 
 
+def _emit_allow(is_antigravity: bool) -> int:
+    if is_antigravity:
+        print(json.dumps({"decision": "allow"}))
+    else:
+        print("{}")
+    return 0
+
+
 def main() -> int:
     raw = sys.stdin.read()
     if not raw.strip():
-        print("{}")
+        print(json.dumps({"decision": "allow"}))
         return 0
 
     try:
         payload = json.loads(raw)
     except json.JSONDecodeError:
-        print("{}")
+        print(json.dumps({"decision": "allow"}))
         return 0
 
     if not isinstance(payload, dict):
-        print("{}")
+        print(json.dumps({"decision": "allow"}))
         return 0
 
-    # Support both Antigravity (toolCall.args) and Claude Code / Cursor (tool_input)
+    # Support both Antigravity (toolCall.args, camelCase protojson stdout)
+    # and Claude Code / Cursor (tool_input, exit code 2 + stderr)
     tool_call = payload.get("toolCall")
-    if isinstance(tool_call, dict):
+    is_antigravity = isinstance(tool_call, dict)
+    if is_antigravity:
         args = tool_call.get("args") or {}
     else:
         args = payload.get("tool_input") or {}
@@ -106,18 +116,22 @@ def main() -> int:
     env_home = os.environ.get("CGPU_HOME", "").strip()
     cgpu_home = Path(env_home).expanduser() if env_home else Path.home() / ".cgpu"
 
+    reason = (
+        "BLOCKED: Direct access to private cgpu key files "
+        "(~/.cgpu/identity.json, ~/.cgpu/config.json, ~/.cgpu/datasets/, ~/.cgpu/jobs/) "
+        "is prohibited so cryptographic keys do not enter agent context. "
+        "Run `cgpu whoami --json` or `cgpu data list --json` instead."
+    )
+
     for text in _iter_strings(args):
         if _is_protected_reference(text, cgpu_home):
-            sys.stderr.write(
-                "BLOCKED: Direct access to private cgpu key files "
-                "(~/.cgpu/identity.json, ~/.cgpu/config.json, ~/.cgpu/datasets/, ~/.cgpu/jobs/) "
-                "is prohibited so cryptographic keys do not enter agent context. "
-                "Run `cgpu whoami --json` or `cgpu data list --json` instead.\n"
-            )
+            if is_antigravity:
+                print(json.dumps({"decision": "deny", "reason": reason}))
+                return 0
+            sys.stderr.write(reason + "\n")
             return 2
 
-    print("{}")
-    return 0
+    return _emit_allow(is_antigravity)
 
 
 if __name__ == "__main__":
