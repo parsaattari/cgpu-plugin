@@ -90,11 +90,13 @@ Route directly by what the user wants to accomplish:
   ```bash
   cgpu run <code_dir> --dataset-id <id> --gpu b300 --nodes <n> --workload <pretrain|rl_posttrain|finetune> --json
   ```
-  Optional flags: `--entrypoint <file>`, `--orchestrator <cli|kubernetes|slurm>`, `--spot` or `--on-demand`, `--ttl <minutes>`, `--failover-attempts <n>`.
+  Optional flags: `--entrypoint <file>`, `--location <region>`, `--orchestrator <cli|kubernetes|slurm>`, `--spot` or `--on-demand`, `--ttl <minutes>`, `--failover-attempts <n>`, `--wait`. Also supports expanded Blackwell CC SKUs (`8b300-cc`, `4b200-cc`, `rtx6000-cc`, `cpu-cc`).
 - For private RA-TLS inference (`inference`):
   ```bash
-  cgpu serve <code_dir> --gpu b300 --nodes <n> --json
+  cgpu serve <code_dir> --gpu b300 --nodes <n> --wait --json
+  cgpu infer <job_id> --prompt "..." --json
   ```
+  Default Sovereign KBS URL: `https://cgpu-kbs-production.up.railway.app`.
 - **Handling exit code `4` (`CLUSTER_QUOTA_REQUIRED`):**
   If `cgpu run` or `cgpu serve` exits with code `4` (`CLUSTER_QUOTA_REQUIRED`), the user's account does not have live B200 or B300 cluster quota assigned yet. Do not retry blindly:
   1. Run `cgpu run <code_dir> --dataset-id <id> --dry-run --json` to verify code bundling, Ed25519 policy signing, and dataset Merkle binding locally.
@@ -118,10 +120,11 @@ Route directly by what the user wants to accomplish:
 
 ("check status", "how much am I spending", "download weights", "kill my job", "stop billing")
 
-- Check fleet burn and job status:
+- Check fleet burn, wait for job completion, and inspect job status:
   ```bash
   cgpu status --json
   cgpu status <job_id> --json
+  cgpu wait <job_id> --json
   ```
 - Rollback-verify and decrypt the latest checkpoint locally:
   ```bash
