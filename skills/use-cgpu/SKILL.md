@@ -46,11 +46,11 @@ Route directly by what the user wants to accomplish:
 
 ("install cgpu", "set up cgpu", "get me started", "onboard me", "sign me in")
 
-1. Check if `cgpu` is installed:
+1. Check whether `cgpu` is installed:
    ```bash
    command -v cgpu || uv tool install confidential-gpus
    ```
-   (Installs the `cgpu` CLI; requires Python 3.11 or newer. `pipx install confidential-gpus` or `pip install confidential-gpus` also work.)
+   The `confidential-gpus` PyPI package installs the `cgpu` command on Python 3.11 or newer (`pipx install confidential-gpus` or `pip install confidential-gpus` also work), so every command you run afterward is still `cgpu --version`, `cgpu init`, and so on.
 2. Check existing local state safely without reading `~/.cgpu/` files:
    ```bash
    cgpu whoami --json

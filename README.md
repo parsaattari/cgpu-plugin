@@ -12,6 +12,19 @@ Official multi-platform agent plugin for [cgpu](https://cgpu.dev): encrypt datas
 
 ## Install
 
+### CLI package
+
+The `confidential-gpus` PyPI package installs the `cgpu` command on Python 3.11 or newer, so every command you run afterward is still `cgpu --version`, `cgpu init`, and so on:
+
+```bash
+uv tool install confidential-gpus
+# Or install with pipx or pip
+pipx install confidential-gpus
+pip install confidential-gpus
+
+cgpu --version
+```
+
 ### Claude Code
 
 ```bash
