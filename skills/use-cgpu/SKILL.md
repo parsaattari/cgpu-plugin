@@ -48,9 +48,9 @@ Route directly by what the user wants to accomplish:
 
 1. Check if `cgpu` is installed:
    ```bash
-   command -v cgpu || uv tool install cgpu
+   command -v cgpu || uv tool install confidential-gpus
    ```
-   (Requires Python 3.12 or newer; `pipx install cgpu` or `pip install cgpu` also work.)
+   (Installs the `cgpu` CLI; requires Python 3.11 or newer. `pipx install confidential-gpus` or `pip install confidential-gpus` also work.)
 2. Check existing local state safely without reading `~/.cgpu/` files:
    ```bash
    cgpu whoami --json
