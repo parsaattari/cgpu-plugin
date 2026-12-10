@@ -30,7 +30,7 @@ Choose the operation path based on whether the task needs local `~/.cgpu` keys a
 
 - **Local `cgpu --json` CLI (default in coding environments):** Use for key generation (`cgpu init --json`), device login (`cgpu login --device`), local dataset encryption (`cgpu data seal ... --json`), code bundling and policy signing (`cgpu run ... --json`, `cgpu serve ... --json`), dry-run validation (`--dry-run --json`), local checkpoint decryption (`cgpu checkpoint pull ... --json`), and local receipt verification (`cgpu verify ... --json`).
 - **Local `cgpu mcp` (stdio MCP server):** Use when an editor or local agent prefers MCP tool calls for local encryption, policy signing, or `~/.cgpu` inspection without exposing raw key files to the model.
-- **Hosted remote `/mcp` (`https://cgpu-production.up.railway.app/mcp`):** Use in cloud chat agents (ChatGPT Connectors, Grok, Claude web) or when local CLI access is unavailable. Remote `/mcp` reads fleet burn, job status, provider region health, and attestation audit receipts (`cgpu_verify_hardware_receipt`), and submits capacity requests. Remote `/mcp` does not hold or touch your local `~/.cgpu` private keys.
+- **Hosted remote `/mcp` (`https://cgpu.dev/mcp`):** Use in cloud chat agents (ChatGPT Connectors, Grok, Claude web) or when local CLI access is unavailable. Remote `/mcp` reads fleet burn, job status, provider region health, and attestation audit receipts (`cgpu_verify_hardware_receipt`), and submits capacity requests. Remote `/mcp` does not hold or touch your local `~/.cgpu` private keys.
 
 ## Secret hygiene rules
 
@@ -96,11 +96,11 @@ Route directly by what the user wants to accomplish:
   cgpu serve <code_dir> --gpu b300 --nodes <n> --wait --json
   cgpu infer <job_id> --prompt "..." --json
   ```
-  Default Sovereign KBS URL: `https://cgpu-kbs-production.up.railway.app`.
+  Default Sovereign KBS URL: `https://kbs.cgpu.dev`.
 - **Handling exit code `4` (`CLUSTER_QUOTA_REQUIRED`):**
   If `cgpu run` or `cgpu serve` exits with code `4` (`CLUSTER_QUOTA_REQUIRED`), the user's account does not have live B200 or B300 cluster quota assigned yet. Do not retry blindly:
   1. Run `cgpu run <code_dir> --dataset-id <id> --dry-run --json` to verify code bundling, Ed25519 policy signing, and dataset Merkle binding locally.
-  2. Offer to submit a cluster capacity request immediately using `cgpu capacity request --json` (or direct them to `https://cgpu-production.up.railway.app/request-capacity`).
+  2. Offer to submit a cluster capacity request immediately using `cgpu capacity request --json` (or direct them to `https://cgpu.dev/request-capacity`).
 
 ### 4. Verify security and check the 17-chip receipt
 

@@ -1,9 +1,9 @@
 # CLI, REST, and MCP Reference
 
-- Base URL: `https://cgpu-production.up.railway.app`
-- Hosted MCP URL: `https://cgpu-production.up.railway.app/mcp`
-- OpenAPI Schema: `https://cgpu-production.up.railway.app/openapi.json`
-- Agent Docs Index: `https://cgpu-production.up.railway.app/llms.txt`
+- Base URL: `https://cgpu.dev`
+- Hosted MCP URL: `https://cgpu.dev/mcp`
+- OpenAPI Schema: `https://cgpu.dev/openapi.json`
+- Agent Docs Index: `https://cgpu.dev/llms.txt`
 
 ## Local CLI commands (`--json`)
 

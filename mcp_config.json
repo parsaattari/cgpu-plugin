@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "cgpu-mcp": {
-      "serverUrl": "https://cgpu-production.up.railway.app/mcp"
+      "serverUrl": "https://cgpu.dev/mcp"
     }
   }
 }

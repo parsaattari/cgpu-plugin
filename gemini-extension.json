@@ -1,11 +1,11 @@
 {
   "name": "cgpu",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Encrypt datasets locally, run PyTorch on hardware-verified B200 and B300 GPUs, verify 17-chip receipts, and monitor jobs.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {
     "cgpu-mcp": {
-      "httpUrl": "https://cgpu-production.up.railway.app/mcp"
+      "httpUrl": "https://cgpu.dev/mcp"
     }
   }
 }

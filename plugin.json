@@ -1,14 +1,14 @@
 {
   "name": "cgpu",
   "displayName": "cgpu Confidential GPUs",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Encrypt datasets locally, run PyTorch on hardware-verified B200 and B300 GPUs, verify 17-chip receipts, and monitor jobs.",
   "logo": "assets/logo.svg",
   "author": {
     "name": "Parmi",
-    "url": "https://cgpu-production.up.railway.app"
+    "url": "https://cgpu.dev"
   },
-  "homepage": "https://cgpu-production.up.railway.app/docs",
+  "homepage": "https://cgpu.dev/docs",
   "repository": "https://github.com/parsaattari/cgpu-plugin",
   "suggestedPrompts": [
     "Set up cgpu in this repo, sign me in, and validate with a dry run",
